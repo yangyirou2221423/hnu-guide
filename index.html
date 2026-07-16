@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>虚拟新生答疑机器人</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="chat-panel" aria-label="新生答疑">
+        <header class="bot-header">
+          <div class="bot-identity">
+            <img class="bot-avatar" src="assets/robot-avatar.svg" alt="虚拟答疑机器人头像" />
+            <div>
+              <h1>新生答疑机器人</h1>
+              <p id="botStatus">已准备好回答</p>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button class="icon-button" id="voiceToggle" type="button" aria-label="语音播报" title="语音播报">
+              <span aria-hidden="true">音</span>
+            </button>
+            <button class="icon-button" id="clearChat" type="button" aria-label="清空对话" title="清空对话">
+              <span aria-hidden="true">清</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="chat-feed" id="chatFeed" aria-live="polite"></div>
+
+        <form class="composer" id="questionForm">
+          <input
+            id="questionInput"
+            name="question"
+            type="text"
+            autocomplete="off"
+            placeholder="输入新生问题，例如：报到要带什么？"
+            aria-label="输入问题"
+          />
+          <button type="submit">发送</button>
+        </form>
+      </section>
+
+      <aside class="knowledge-panel" aria-label="资料库">
+        <div class="knowledge-header">
+          <div>
+            <h2>资料库</h2>
+            <p><span id="knowledgeCount">0</span> 条资料</p>
+          </div>
+          <button id="exportKnowledge" type="button">导出</button>
+        </div>
+
+        <form class="knowledge-form" id="knowledgeForm">
+          <label for="knowledgeTitle">标题</label>
+          <input id="knowledgeTitle" name="title" type="text" placeholder="例如：报到材料" required />
+
+          <label for="knowledgeCategory">分类</label>
+          <input id="knowledgeCategory" name="category" type="text" placeholder="例如：入学报到" required />
+
+          <label for="knowledgeContent">内容</label>
+          <textarea
+            id="knowledgeContent"
+            name="content"
+            rows="6"
+            placeholder="粘贴你希望机器人学习的资料"
+            required
+          ></textarea>
+
+          <button type="submit">保存资料</button>
+        </form>
+
+        <div class="bulk-tools">
+          <label for="bulkText">批量粘贴</label>
+          <textarea id="bulkText" rows="5" placeholder="每段资料之间空一行"></textarea>
+          <button id="learnBulk" type="button">批量学习</button>
+        </div>
+
+        <div class="import-row">
+          <label class="file-button" for="importKnowledge">导入 JSON</label>
+          <input id="importKnowledge" type="file" accept="application/json" />
+          <button id="resetKnowledge" class="ghost-button" type="button">恢复示例</button>
+        </div>
+
+        <div class="knowledge-list" id="knowledgeList"></div>
+      </aside>
+    </main>
+
+    <template id="messageTemplate">
+      <article class="message">
+        <div class="message-name"></div>
+        <div class="message-body"></div>
+      </article>
+    </template>
+
+    <script src="data/learned-knowledge.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
